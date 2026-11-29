@@ -174,6 +174,8 @@ Events are also the first place to look when something does **not** reconcile â€
 
 Break things and watch them heal: [exercises/](exercises/README.md)
 
+After the exercises: the [capstone](capstone/README.md) â€” a ~90-minute investigation you solve on your own.
+
 ---
 
 ## Further reading

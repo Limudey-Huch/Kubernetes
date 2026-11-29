@@ -19,5 +19,7 @@ Short, in-class exercises: change the desired state, break things, and watch Kub
 watch -n1 kubectl get deploy,rs,pods
 ```
 
+After exercise 006, try the [capstone](../capstone/README.md) — a longer investigation with no step-by-step commands.
+
 Each exercise has: a goal, tasks, questions to answer, a hidden solution, and a cleanup step.
 Try to answer the questions **before** opening the solution.
