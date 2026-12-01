@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F1B2D"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C8443C"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="470" fill="#F6F8FB"/>
+
+  <!-- Laptop -->
+  <rect x="30" y="150" width="180" height="120" rx="12" fill="#FFFFFF" stroke="#D3D9E1" stroke-width="2"/>
+  <text x="120" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#0F1B2D">Your laptop</text>
+  <text x="120" y="214" text-anchor="middle" font-size="14" fill="#4A5568">browser / curl</text>
+  <text x="120" y="248" text-anchor="middle" font-size="12" fill="#4A5568">outside the cluster</text>
+
+  <!-- Node box -->
+  <rect x="290" y="40" width="680" height="400" rx="16" fill="#FFFFFF" stroke="#2F6BEA" stroke-width="2.5"/>
+  <text x="310" y="72" font-size="18" font-weight="700" fill="#0F1B2D">Kubernetes node (the VM)</text>
+  <text x="310" y="94" font-size="14" fill="#4A5568">IP 172.16.71.10 — the only address the laptop knows</text>
+
+  <!-- NodePort door -->
+  <rect x="270" y="170" width="150" height="80" rx="10" fill="#FCEBD3" stroke="#E8962E" stroke-width="2"/>
+  <text x="345" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#0F1B2D">nodePort</text>
+  <text x="345" y="226" text-anchor="middle" font-size="15" fill="#8F530A">:30080</text>
+
+  <!-- Service -->
+  <rect x="490" y="160" width="200" height="100" rx="10" fill="#0F1B2D"/>
+  <text x="590" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Service web</text>
+  <text x="590" y="220" text-anchor="middle" font-size="14" fill="#AAB4C3">ClusterIP :80 (port)</text>
+  <text x="590" y="242" text-anchor="middle" font-size="12" fill="#AAB4C3">picks one Pod</text>
+
+  <!-- Pods -->
+  <rect x="770" y="120" width="170" height="70" rx="10" fill="#DDE7FC" stroke="#2F6BEA" stroke-width="2"/>
+  <text x="855" y="151" text-anchor="middle" font-size="16" font-weight="700" fill="#0F1B2D">Pod web-1</text>
+  <text x="855" y="173" text-anchor="middle" font-size="13" fill="#1E4FC2">:8080 (targetPort)</text>
+  <rect x="770" y="230" width="170" height="70" rx="10" fill="#DDE7FC" stroke="#2F6BEA" stroke-width="2"/>
+  <text x="855" y="261" text-anchor="middle" font-size="16" font-weight="700" fill="#0F1B2D">Pod web-2</text>
+  <text x="855" y="283" text-anchor="middle" font-size="13" fill="#1E4FC2">:8080 (targetPort)</text>
+
+  <!-- Arrows -->
+  <line x1="210" y1="210" x2="266" y2="210" stroke="#0F1B2D" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="420" y1="210" x2="486" y2="210" stroke="#0F1B2D" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="690" y1="195" x2="766" y2="160" stroke="#0F1B2D" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="690" y1="225" x2="766" y2="262" stroke="#0F1B2D" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+
+  <!-- Step numbers -->
+  <g font-size="14" font-weight="700" fill="#FFFFFF">
+    <circle cx="238" cy="185" r="14" fill="#2F6BEA"/><text x="238" y="190" text-anchor="middle">1</text>
+    <circle cx="453" cy="185" r="14" fill="#2F6BEA"/><text x="453" y="190" text-anchor="middle">2</text>
+    <circle cx="728" cy="150" r="14" fill="#2F6BEA"/><text x="728" y="155" text-anchor="middle">3</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="14" fill="#0F1B2D">
+    <text x="310" y="345"><tspan font-weight="700">1</tspan>  The laptop calls  http://172.16.71.10:30080  (node IP : nodePort)</text>
+    <text x="310" y="372"><tspan font-weight="700">2</tspan>  kube-proxy on the node hands the request to the Service</text>
+    <text x="310" y="399"><tspan font-weight="700">3</tspan>  The Service sends it to one of its Pods, on the container port</text>
+  </g>
+
+  <!-- Failing ClusterIP call -->
+  <line x1="120" y1="290" x2="120" y2="380" stroke="#C8443C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
+  <text x="30" y="405" font-size="13" fill="#C8443C" font-weight="700">✘ http://10.107.13.58 (ClusterIP)</text>
+  <text x="30" y="425" font-size="12" fill="#C8443C">not reachable from outside</text>
+</svg>

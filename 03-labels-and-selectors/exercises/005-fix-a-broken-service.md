@@ -92,5 +92,5 @@ kubectl apply -f shop.yaml
 
 ```bash
 kubectl delete -f shop.yaml
-rm -f ~/labs/03/shop.yaml
+rm -f ~/labs/03/shop.yaml ~/labs/03/hello-svc.yaml
 ```

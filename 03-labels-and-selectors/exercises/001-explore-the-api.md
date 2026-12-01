@@ -12,17 +12,41 @@ Use the five discovery commands to answer questions about the cluster without gu
 
 ```bash
 kubectl create deployment hello --image=nginx:1.27 --replicas=2
-kubectl expose deployment hello --port=80
 kubectl rollout status deployment hello
 ```
 
 | Command | What it does |
 |---|---|
-| `kubectl create deployment` | Creates a Deployment `hello` → a ReplicaSet → 2 nginx Pods |
-| `kubectl expose deployment hello --port=80` | Creates a **Service** named `hello` in front of those Pods: a stable IP (ClusterIP) on port 80, finding the Pods by the label `app=hello` |
+| `kubectl create deployment` | Creates a Deployment `hello` → a ReplicaSet → 2 nginx Pods, labeled `app=hello` |
 | `kubectl rollout status` | Changes nothing — waits until both Pods are Ready |
 
-Look at the Service that `expose` created, and its IP:
+Now put a **Service** in front of those Pods. Write its manifest and apply it:
+
+```bash
+mkdir -p ~/labs/03 && cd ~/labs/03
+cat > hello-svc.yaml <<EOF
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello
+spec:
+  selector:
+    app: hello
+  ports:
+    - port: 80
+      targetPort: 80
+EOF
+kubectl apply -f hello-svc.yaml
+```
+
+| Field | Meaning |
+|---|---|
+| `kind: Service` | The type of object. No `type:` field → the default type, `ClusterIP` |
+| `selector:` `app: hello` | Which Pods belong to the Service — every Pod with this label |
+| `port: 80` | The port clients call on the Service |
+| `targetPort: 80` | The port the container listens on (nginx listens on 80) |
+
+Look at the Service and its IP:
 
 ```bash
 kubectl get service hello
