@@ -51,7 +51,7 @@ All of this is **HTTP**: the request itself says which host (`Host:` header) and
 
 Kubernetes does not ship a controller. Popular ones: **Traefik**, HAProxy, NGINX (F5), Envoy-based controllers, cloud controllers. In this course we use **Traefik**, installed from one small manifest ([manifests/traefik.yaml](manifests/traefik.yaml)): a Namespace, RBAC so it may read Ingresses and Services, a Deployment, a NodePort Service (30080 HTTP, 30443 HTTPS) and an IngressClass.
 
-> **Note:** the once-popular community controller **ingress-nginx** was retired in 2026 and is no longer maintained. Its successor direction in Kubernetes is the **Gateway API** — a newer, richer set of routing objects. The ideas in this chapter (a controller watching routing rules) carry over directly.
+> **Note:** the once-popular community controller **ingress-nginx** was retired in 2026 and is no longer maintained. Its successor direction in Kubernetes is the **Gateway API** — a newer, richer set of routing objects. The ideas in this chapter (a controller watching routing rules) carry over directly. A short comparison of NGINX and Traefik is in [appendices/nginx-vs-traefik.md](appendices/nginx-vs-traefik.md).
 
 ---
 

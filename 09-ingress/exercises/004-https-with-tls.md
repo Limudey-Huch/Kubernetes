@@ -20,13 +20,32 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 ls -l tls.*
 ```
 
-**2.** Store it in a TLS Secret:
+**2.** Store it in a TLS Secret. A Secret keeps its values **base64-encoded** under `data:`, so the manifest takes the two files through `base64`. The `EOF` is **not** quoted here, so the shell fills in the `$(...)` while writing the file:
 
 ```bash
-kubectl create secret tls shop-tls --cert=tls.crt --key=tls.key
+cat > shop-tls.yaml <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shop-tls
+type: kubernetes.io/tls
+data:
+  tls.crt: $(base64 -w0 tls.crt)
+  tls.key: $(base64 -w0 tls.key)
+EOF
+head -c 300 shop-tls.yaml; echo
+kubectl apply -f shop-tls.yaml
 kubectl get secret shop-tls
 kubectl describe secret shop-tls
 ```
+
+| Field | Meaning |
+|---|---|
+| `type: kubernetes.io/tls` | A TLS Secret — Kubernetes checks that it has these two keys |
+| `tls.crt` | The certificate, base64-encoded |
+| `tls.key` | The private key, base64-encoded |
+
+base64 is an **encoding**, not encryption — anyone who can read the Secret can decode it. That is why `shop-tls.yaml` holds a private key and must never be committed to Git.
 
 **3.** An Ingress with a `tls` section:
 
@@ -92,5 +111,5 @@ curl -sk -v --resolve shop.local:30443:127.0.0.1 https://shop.local:30443 2>&1 |
 
 ```bash
 kubectl delete -f tls-ingress.yaml
-kubectl delete secret shop-tls
+kubectl delete -f shop-tls.yaml
 ```
