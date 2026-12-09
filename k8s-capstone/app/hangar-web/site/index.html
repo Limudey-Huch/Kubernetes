@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hangar — Fleet Status</title>
+  <style>
+    :root { --bg:#f4f6fa; --card:#fff; --ink:#14213d; --muted:#5c677d; --line:#dde3ec;
+            --ready:#2a9d55; --maint:#e09f1f; --ground:#c8423b; --accent:#1f5fbf; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:var(--ink); color:#fff; padding:18px 24px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+    header h1 { margin:0; font-size:22px; letter-spacing:.5px; }
+    header span { color:#b8c2d6; font-size:14px; }
+    main { max-width:900px; margin:24px auto; padding:0 16px; }
+    .summary { display:flex; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+    .pill { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:120px; }
+    .pill b { display:block; font-size:24px; }
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); font-size:15px; }
+    th { background:#eef2f8; font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+    .status { font-weight:600; text-transform:capitalize; }
+    .ready { color:var(--ready); } .maintenance { color:var(--maint); } .grounded { color:var(--ground); }
+    button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; margin-right:4px; cursor:pointer; font-size:13px; }
+    button:hover { border-color:var(--accent); color:var(--accent); }
+    #error { display:none; background:#fde8e7; color:var(--ground); border:1px solid #f3b9b5; padding:12px 14px; border-radius:8px; margin-bottom:16px; }
+    footer { max-width:900px; margin:0 auto 30px; padding:0 16px; color:var(--muted); font-size:13px; }
+    code { background:#e8edf5; padding:1px 5px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HANGAR</h1>
+    <span>Fleet status board</span>
+  </header>
+  <main>
+    <div id="error"></div>
+    <div class="summary">
+      <div class="pill"><span class="ready">Ready</span><b id="n-ready">–</b></div>
+      <div class="pill"><span class="maintenance">Maintenance</span><b id="n-maintenance">–</b></div>
+      <div class="pill"><span class="grounded">Grounded</span><b id="n-grounded">–</b></div>
+    </div>
+    <table>
+      <thead><tr><th>Tail</th><th>Model</th><th>Status</th><th>Change</th></tr></thead>
+      <tbody id="fleet"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table>
+  </main>
+  <footer>Answered by API container <code id="served-by">–</code> · refreshes every 3 seconds</footer>
+  <script src="app.js"></script>
+</body>
+</html>
